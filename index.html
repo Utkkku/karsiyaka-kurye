@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="tr" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="MaxiJett Karşıyaka — Karşıyaka bölgesinde hızlı ve güvenilir kurye teslimat hizmeti.">
+    <title>Maxijett Karşıyaka | Hızlı ve Güvenilir Teslimat</title>
+    
+    <!-- Google Fonts: Plus Jakarta Sans for a modern, techy look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            yellow: '#FACC15', // MaxiJett Yellow
+                            dark: '#0A0A0A',   // Deep Black
+                            gray: '#171717',   // Dark Gray Card Bg
+                            light: '#FAFAFA'   // Light mode Bg
+                        }
+                    },
+                    animation: {
+                        'blob': 'blob 7s infinite',
+                    },
+                    keyframes: {
+                        blob: {
+                            '0%': { transform: 'translate(0px, 0px) scale(1)' },
+                            '33%': { transform: 'translate(30px, -50px) scale(1.1)' },
+                            '66%': { transform: 'translate(-20px, 20px) scale(0.9)' },
+                            '100%': { transform: 'translate(0px, 0px) scale(1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Phosphor Icons (Modern & Clean) -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+
+    <style>
+        /* Smooth Scrolling */
+        html { scroll-behavior: smooth; }
+        
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: transparent; }
+        ::-webkit-scrollbar-thumb { background: #FACC15; border-radius: 4px; }
+
+        /* Infinite Marquee — soldan sağa akış */
+        .marquee-container {
+            display: flex;
+            width: max-content;
+            animation: marquee-ltr 35s linear infinite;
+            will-change: transform;
+        }
+        .marquee-container:hover {
+            animation-play-state: paused;
+        }
+        @keyframes marquee-ltr {
+            0% { transform: translateX(-50%); }
+            100% { transform: translateX(0); }
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .marquee-container {
+                animation: none;
+                flex-wrap: wrap;
+                justify-content: center;
+                width: 100%;
+            }
+        }
+
+        /* Glassmorphism utilities */
+        .glass {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .dark .glass {
+            background: rgba(23, 23, 23, 0.7);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .light .glass {
+            background: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        /* FAQ Accordion */
+        .faq-answer {
+            transition: all 0.3s ease-in-out;
+            max-height: 0;
+            overflow: hidden;
+            opacity: 0;
+        }
+        .faq-item.active .faq-answer {
+            max-height: 320px;
+            opacity: 1;
+            margin-top: 1rem;
+            padding-bottom: 0.25rem;
+        }
+        .faq-toggle-icon {
+            transition: transform 0.3s ease;
+        }
+        .faq-item.active .faq-toggle-icon {
+            transform: rotate(45deg);
+        }
+        .faq-panel {
+            display: none;
+        }
+        .faq-panel.active {
+            display: block;
+        }
+        .faq-tab.active {
+            background-color: #FACC15;
+            color: #0A0A0A;
+            border-color: #FACC15;
+        }
+
+        .animation-delay-2000 { animation-delay: 2s; }
+        .animation-delay-4000 { animation-delay: 4s; }
+
+        body.modal-open { overflow: hidden; }
+    </style>
+</head>
+<body class="bg-brand-light text-gray-900 dark:bg-brand-dark dark:text-white transition-colors duration-300 font-sans antialiased overflow-x-hidden">
+
+    <!-- Navbar -->
+    <nav class="fixed w-full z-40 glass transition-all duration-300" id="navbar">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Logo -->
+                <div class="flex-shrink-0 flex items-center gap-2 cursor-pointer">
+                    <div class="w-10 h-10 bg-brand-yellow rounded-xl flex items-center justify-center rotate-3 hover:rotate-0 transition-transform">
+                        <i class="ph-bold ph-paper-plane-tilt text-2xl text-black"></i>
+                    </div>
+                    <span class="font-bold text-2xl tracking-tight">MaxiJett <span class="font-light text-brand-yellow">Karşıyaka</span></span>
+                </div>
+
+                <!-- Desktop Menu -->
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#neden-biz" class="text-sm font-medium hover:text-brand-yellow transition-colors">Neden Biz</a>
+                    <a href="#partnerler" class="text-sm font-medium hover:text-brand-yellow transition-colors">Partnerlerimiz</a>
+                    <a href="#aramiza-katil" class="text-sm font-medium hover:text-brand-yellow transition-colors">Aramıza Katıl</a>
+                    <a href="#sss" class="text-sm font-medium hover:text-brand-yellow transition-colors">SSS</a>
+                    
+                    <!-- Theme Toggle -->
+                    <button id="themeToggle" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                        <i class="ph-fill ph-moon text-xl block dark:hidden"></i>
+                        <i class="ph-fill ph-sun text-xl hidden dark:block text-brand-yellow"></i>
+                    </button>
+
+                    <a href="#aramiza-katil" class="bg-brand-yellow text-black px-6 py-2.5 rounded-full font-semibold hover:bg-yellow-500 hover:scale-105 transition-all shadow-[0_0_15px_rgba(250,204,21,0.4)]">
+                        Hemen Başvur
+                    </a>
+                </div>
+
+                <div class="flex md:hidden items-center gap-2">
+                    <button id="themeToggleMobile" type="button" aria-label="Tema değiştir" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                        <i class="ph-fill ph-moon text-xl block dark:hidden"></i>
+                        <i class="ph-fill ph-sun text-xl hidden dark:block text-brand-yellow"></i>
+                    </button>
+                    <button id="mobileMenuBtn" type="button" aria-label="Menüyü aç" aria-expanded="false" class="p-2 rounded-full hover:bg-gray-200 dark:hover:bg-gray-800 transition-colors">
+                        <i class="ph-bold ph-list text-2xl" id="menuIconOpen"></i>
+                        <i class="ph-bold ph-x text-2xl hidden" id="menuIconClose"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div id="mobileMenu" class="hidden md:hidden border-t border-gray-200 dark:border-white/10 bg-white/95 dark:bg-brand-dark/95 backdrop-blur-lg">
+            <div class="px-6 py-4 flex flex-col gap-4">
+                <a href="#neden-biz" class="mobile-nav-link text-base font-medium hover:text-brand-yellow transition-colors py-2">Neden Biz</a>
+                <a href="#partnerler" class="mobile-nav-link text-base font-medium hover:text-brand-yellow transition-colors py-2">Partnerlerimiz</a>
+                <a href="#aramiza-katil" class="mobile-nav-link text-base font-medium hover:text-brand-yellow transition-colors py-2">Aramıza Katıl</a>
+                <a href="#sss" class="mobile-nav-link text-base font-medium hover:text-brand-yellow transition-colors py-2">SSS</a>
+                <a href="#aramiza-katil" class="mobile-nav-link bg-brand-yellow text-black px-6 py-3 rounded-full font-semibold text-center hover:bg-yellow-500 transition-colors">Hemen Başvur</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="relative pt-32 pb-20 lg:pt-48 lg:pb-32 overflow-hidden">
+        <!-- Kurye temalı arka plan -->
+        <div class="absolute inset-0 z-0" aria-hidden="true">
+            <img src="assets/hero/courier.jpg" alt="" class="w-full h-full object-cover object-[center_40%] scale-105">
+            <div class="absolute inset-0 bg-white/88 dark:bg-brand-dark/82"></div>
+            <div class="absolute inset-0 bg-gradient-to-r from-white via-white/95 to-white/70 dark:from-brand-dark dark:via-brand-dark/95 dark:to-brand-dark/55"></div>
+            <div class="absolute inset-0 bg-gradient-to-t from-brand-dark/30 via-transparent to-transparent dark:from-brand-dark/50"></div>
+        </div>
+
+        <!-- Background Blobs for creative effect -->
+        <div class="absolute top-0 -left-4 w-72 h-72 bg-brand-yellow rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-blob z-0"></div>
+        <div class="absolute top-0 -right-4 w-72 h-72 bg-orange-500 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-blob animation-delay-2000 z-0"></div>
+        <div class="absolute -bottom-8 left-20 w-72 h-72 bg-yellow-300 rounded-full mix-blend-multiply filter blur-3xl opacity-15 animate-blob animation-delay-4000 z-0"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="max-w-3xl">
+                <div class="text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full glass mb-6 border border-brand-yellow/30 text-brand-yellow text-sm font-medium">
+                        <span class="relative flex h-3 w-3">
+                          <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-yellow opacity-75"></span>
+                          <span class="relative inline-flex rounded-full h-3 w-3 bg-brand-yellow"></span>
+                        </span>
+                        Karşıyaka'nın Yeni Nesil Kurye Ağı
+                    </div>
+                    <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight mb-6 leading-tight">
+                        İşinizi <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-yellow to-orange-400">Hızla</span> <br/>Büyütüyoruz.
+                    </h1>
+                    <p class="text-lg text-gray-600 dark:text-gray-400 mb-8 max-w-2xl mx-auto lg:mx-0">
+                        Restoranınız, işletmeniz veya e-ticaret siteniz için Karşıyaka bölgesinde dakikalar içinde teslimat garantisi. Siz işinize odaklanın, teslimatı bize bırakın.
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#aramiza-katil" class="bg-brand-yellow text-black px-8 py-4 rounded-full font-bold text-lg hover:bg-yellow-500 hover:-translate-y-1 transition-all shadow-[0_10px_30px_rgba(250,204,21,0.3)] flex items-center justify-center gap-2">
+                            <i class="ph-bold ph-rocket-launch"></i> Aramıza Katıl
+                        </a>
+                        <a href="#partnerler" class="glass px-8 py-4 rounded-full font-bold text-lg hover:bg-gray-100 dark:hover:bg-gray-800 hover:-translate-y-1 transition-all flex items-center justify-center gap-2">
+                            Partnerleri İncele <i class="ph-bold ph-arrow-right"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Neden Biz -->
+    <section id="neden-biz" class="relative py-24 lg:py-32 overflow-hidden bg-brand-dark text-white">
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,_rgba(250,204,21,0.12)_0%,_transparent_50%)]" aria-hidden="true"></div>
+        <div class="absolute inset-0 bg-[radial-gradient(ellipse_at_bottom_left,_rgba(250,204,21,0.08)_0%,_transparent_45%)]" aria-hidden="true"></div>
+        <div class="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-brand-yellow/40 to-transparent" aria-hidden="true"></div>
+
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="grid lg:grid-cols-12 gap-12 lg:gap-16 items-start">
+                <div class="lg:col-span-5 lg:sticky lg:top-28">
+                    <p class="text-brand-yellow text-sm font-semibold tracking-widest uppercase mb-4">Neden Biz</p>
+                    <h2 class="text-4xl lg:text-5xl xl:text-6xl font-extrabold leading-[1.1] tracking-tight mb-6">
+                        Teslimatta hız, şeffaflık ve <span class="text-brand-yellow">yerel güç</span> bir arada.
+                    </h2>
+                    <p class="text-gray-400 text-lg leading-relaxed mb-10">
+                        MaxiJett Karşıyaka; restoran, kurye ve bayi ortaklarını tek çatı altında buluşturan, mahalle mahalle ölçeklenebilen bir teslimat ağıdır. Büyük şehir karmaşasında kaybolmadan, bölgenize özel çözümler sunarız.
+                    </p>
+
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="border-l-2 border-brand-yellow pl-4">
+                            <p class="text-4xl lg:text-5xl font-extrabold text-brand-yellow">15<span class="text-2xl">dk</span></p>
+                            <p class="text-sm text-gray-400 mt-1">Ortalama teslimat süresi</p>
+                        </div>
+                        <div class="border-l-2 border-brand-yellow/50 pl-4">
+                            <p class="text-4xl lg:text-5xl font-extrabold">7/24</p>
+                            <p class="text-sm text-gray-400 mt-1">Operasyon desteği</p>
+                        </div>
+                        <div class="border-l-2 border-brand-yellow/50 pl-4">
+                            <p class="text-4xl lg:text-5xl font-extrabold">%100</p>
+                            <p class="text-sm text-gray-400 mt-1">Şeffaf panel takibi</p>
+                        </div>
+                        <div class="border-l-2 border-brand-yellow/50 pl-4">
+                            <p class="text-4xl lg:text-5xl font-extrabold">1</p>
+                            <p class="text-sm text-gray-400 mt-1">Bölge, tek odak: Karşıyaka</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4 lg:gap-5">
+                    <article class="group p-6 lg:p-7 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-yellow/40 hover:bg-white/[0.07] transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-brand-yellow/15 flex items-center justify-center text-brand-yellow text-2xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="ph-bold ph-map-pin"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Yerel uzmanlık</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Karşıyaka sokaklarını bilen motokurye ağımızla paketler en kısa rotadan, doğru adrese ulaşır.</p>
+                    </article>
+                    <article class="group p-6 lg:p-7 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-yellow/40 hover:bg-white/[0.07] transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-brand-yellow/15 flex items-center justify-center text-brand-yellow text-2xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="ph-bold ph-lightning"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Dakik operasyon</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Sipariş anından teslimata kadar optimize edilmiş süreçler; yoğun saatlerde bile akış kesilmez.</p>
+                    </article>
+                    <article class="group p-6 lg:p-7 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-yellow/40 hover:bg-white/[0.07] transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-brand-yellow/15 flex items-center justify-center text-brand-yellow text-2xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="ph-bold ph-chart-line-up"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Canlı panel &amp; raporlama</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Teslimat, ciro ve kurye performansını anlık izleyin; kararlarınızı veriye dayandırın.</p>
+                    </article>
+                    <article class="group p-6 lg:p-7 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-yellow/40 hover:bg-white/[0.07] transition-all duration-300">
+                        <div class="w-12 h-12 rounded-xl bg-brand-yellow/15 flex items-center justify-center text-brand-yellow text-2xl mb-5 group-hover:scale-110 transition-transform">
+                            <i class="ph-bold ph-handshake"></i>
+                        </div>
+                        <h3 class="text-xl font-bold mb-2">Güvenilir partner ağı</h3>
+                        <p class="text-gray-400 text-sm leading-relaxed">Bölgenin seçkin işletmeleriyle çalışıyoruz; markanız güçlü bir teslimat ekosistemine dahil olur.</p>
+                    </article>
+                    <article class="group p-6 lg:p-7 rounded-2xl bg-white/5 border border-white/10 hover:border-brand-yellow/40 hover:bg-white/[0.07] transition-all duration-300 sm:col-span-2">
+                        <div class="flex flex-col sm:flex-row sm:items-center gap-5">
+                            <div class="w-12 h-12 flex-shrink-0 rounded-xl bg-brand-yellow flex items-center justify-center text-black text-2xl group-hover:scale-110 transition-transform">
+                                <i class="ph-bold ph-seal-check"></i>
+                            </div>
+                            <div>
+                                <h3 class="text-xl font-bold mb-2">Net fiyat, gizli maliyet yok</h3>
+                                <p class="text-gray-400 text-sm leading-relaxed">Komisyon ve hizmet bedelleri sözleşme öncesi açıkça paylaşılır. Sürpriz fatura, sürpriz kesinti yok — güvenle büyürsünüz.</p>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="mt-14 lg:mt-16 flex flex-col sm:flex-row items-center justify-between gap-6 p-6 lg:p-8 rounded-2xl border border-brand-yellow/30 bg-brand-yellow/5">
+                <p class="text-center sm:text-left text-lg font-semibold max-w-xl">
+                    Karşıyaka'da teslimatı ciddiye alan tek adres — işletmenizi büyütmeye hazır mısınız?
+                </p>
+                <a href="#aramiza-katil" class="flex-shrink-0 bg-brand-yellow text-black px-8 py-4 rounded-full font-bold hover:bg-yellow-400 hover:scale-105 transition-all shadow-[0_0_25px_rgba(250,204,21,0.35)] flex items-center gap-2">
+                    Hemen Başlayın <i class="ph-bold ph-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Partners Section -->
+    <section id="partnerler" class="py-20 bg-white dark:bg-brand-gray border-y border-gray-200 dark:border-white/5 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 mb-12 text-center">
+            <h2 class="text-3xl lg:text-4xl font-bold mb-4">Güvenilir <span class="text-brand-yellow">Partnerlerimiz</span></h2>
+            <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">Karşıyaka'nın seçkin işletmeleri teslimat operasyonlarında MaxiJett'i tercih ediyor. Sipariş vermek için kartlara tıklayın.</p>
+        </div>
+
+        <div class="relative w-full">
+            <div class="absolute left-0 top-0 bottom-0 w-24 sm:w-32 bg-gradient-to-r from-white dark:from-brand-gray to-transparent z-10 pointer-events-none"></div>
+            <div class="marquee-container gap-6 sm:gap-8 px-4" id="marqueeTrack"></div>
+            <div class="absolute right-0 top-0 bottom-0 w-24 sm:w-32 bg-gradient-to-l from-white dark:from-brand-gray to-transparent z-10 pointer-events-none"></div>
+        </div>
+    </section>
+
+    <!-- Join Us Section -->
+    <section id="aramiza-katil" class="py-24 relative">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 relative z-10">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl lg:text-5xl font-bold mb-6">Siz de <span class="text-brand-yellow">Aramıza Katılın</span></h2>
+                <p class="text-gray-600 dark:text-gray-400 max-w-2xl mx-auto text-lg">Hangi alanda faaliyet gösteriyorsanız, size uygun bir MaxiJett çözümü mutlaka var. Hemen başvurun, kazanmaya başlayın.</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <!-- Card 1: Kurye -->
+                <div class="group relative bg-white dark:bg-brand-gray rounded-3xl overflow-hidden border border-gray-200 dark:border-white/10 hover:border-brand-yellow/50 transition-all duration-300 hover:-translate-y-2 shadow-xl hover:shadow-brand-yellow/20">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="assets/join/kurye.jpg" alt="Motokurye teslimat yapıyor" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40"></div>
+                        <div class="absolute bottom-4 left-4 w-12 h-12 bg-brand-yellow rounded-xl flex items-center justify-center text-black text-2xl shadow-lg">
+                            <i class="ph-bold ph-motorcycle"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3">Kurye Ol</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6">Kendi çalışma saatlerinizi belirleyin, Karşıyaka bölgesinde paket teslim ederek yüksek gelir elde edin.</p>
+                        <a href="https://wa.me/905550000000?text=Merhaba%2C%20MaxiJett%20Kar%C5%9F%C4%B1yaka%20ba%C5%9Fvurusu%20yapmak%20istiyorum." target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl border-2 border-brand-yellow text-brand-yellow font-bold hover:bg-brand-yellow hover:text-black transition-colors flex items-center justify-center gap-2">
+                            <i class="ph-fill ph-whatsapp-logo"></i> Hemen Başvur
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: Restoran -->
+                <div class="group relative bg-white dark:bg-brand-gray rounded-3xl overflow-hidden border border-gray-200 dark:border-white/10 hover:border-brand-yellow/50 transition-all duration-300 hover:-translate-y-2 shadow-xl hover:shadow-brand-yellow/20">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="assets/join/isletme.jpg" alt="Restoran yemek servisi" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40"></div>
+                        <div class="absolute bottom-4 left-4 w-12 h-12 bg-brand-yellow rounded-xl flex items-center justify-center text-black text-2xl shadow-lg">
+                            <i class="ph-bold ph-storefront"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3">İşletme Başvurusu</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6">Paket servis ağınızı bizimle güçlendirin. Müşterilerinize ürünlerinizi sıcak ve anında ulaştıralım.</p>
+                        <a href="https://wa.me/905550000000?text=Merhaba%2C%20MaxiJett%20Kar%C5%9F%C4%B1yaka%20ba%C5%9Fvurusu%20yapmak%20istiyorum." target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl border-2 border-brand-yellow text-brand-yellow font-bold hover:bg-brand-yellow hover:text-black transition-colors flex items-center justify-center gap-2">
+                            <i class="ph-fill ph-whatsapp-logo"></i> Hemen Başvur
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: Bayi -->
+                <div class="group relative bg-white dark:bg-brand-gray rounded-3xl overflow-hidden border border-gray-200 dark:border-white/10 hover:border-brand-yellow/50 transition-all duration-300 hover:-translate-y-2 shadow-xl hover:shadow-brand-yellow/20">
+                    <div class="h-48 overflow-hidden relative">
+                        <img src="assets/join/bayilik.jpg" alt="İş analitiği ve bölgesel operasyon" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                        <div class="absolute inset-0 bg-black/40"></div>
+                        <div class="absolute bottom-4 left-4 w-12 h-12 bg-brand-yellow rounded-xl flex items-center justify-center text-black text-2xl shadow-lg">
+                            <i class="ph-bold ph-handshake"></i>
+                        </div>
+                    </div>
+                    <div class="p-8">
+                        <h3 class="text-2xl font-bold mb-3">Bayilik Başvurusu</h3>
+                        <p class="text-gray-600 dark:text-gray-400 mb-6">MaxiJett ekosisteminin bir parçası olun, kendi operasyon bölgenizi yöneterek büyümeye ortak olun.</p>
+                        <a href="https://wa.me/905550000000?text=Merhaba%2C%20MaxiJett%20Kar%C5%9F%C4%B1yaka%20ba%C5%9Fvurusu%20yapmak%20istiyorum." target="_blank" rel="noopener noreferrer" class="w-full py-3 rounded-xl border-2 border-brand-yellow text-brand-yellow font-bold hover:bg-brand-yellow hover:text-black transition-colors flex items-center justify-center gap-2">
+                            <i class="ph-fill ph-whatsapp-logo"></i> Hemen Başvur
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section id="sss" class="py-24 bg-white dark:bg-brand-gray border-t border-gray-200 dark:border-white/5">
+        <div class="max-w-3xl mx-auto px-6 lg:px-8">
+            <div class="text-center mb-10">
+                <p class="text-brand-yellow text-sm font-semibold tracking-widest uppercase mb-3">SSS</p>
+                <h2 class="text-4xl lg:text-5xl font-extrabold mb-4 tracking-tight">
+                    Sıkça Sorulan <span class="text-transparent" style="-webkit-text-stroke: 1.5px currentColor;">Sorular</span>
+                </h2>
+                <p class="text-gray-600 dark:text-gray-400">Merak ettiğiniz konuyu seçin, cevabını hemen bulun.</p>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-3 mb-10" role="tablist" aria-label="SSS kategorileri">
+                <button type="button" class="faq-tab active flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold border border-gray-200 dark:border-white/15 transition-all" data-faq-tab="bayilik" role="tab" aria-selected="true">
+                    <i class="ph-bold ph-buildings text-lg"></i> Bayilik
+                </button>
+                <button type="button" class="faq-tab flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold border border-gray-200 dark:border-white/15 transition-all" data-faq-tab="kurye" role="tab" aria-selected="false">
+                    <i class="ph-bold ph-motorcycle text-lg"></i> Kurye
+                </button>
+                <button type="button" class="faq-tab flex items-center gap-2 px-5 py-2.5 rounded-full text-sm font-semibold border border-gray-200 dark:border-white/15 transition-all" data-faq-tab="restoran" role="tab" aria-selected="false">
+                    <i class="ph-bold ph-storefront text-lg"></i> Restoran &amp; Yazılım
+                </button>
+            </div>
+
+            <div id="faq-bayilik" class="faq-panel active" role="tabpanel">
+                <div class="divide-y divide-gray-200 dark:divide-white/10 border-t border-gray-200 dark:border-white/10">
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">MaxiJett ile bayi olarak nasıl para kazanabilirim?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Bölgenizdeki restoran ve işletme teslimatlarından komisyon payı alırsınız. Operasyon hacmi arttıkça kazancınız da artar; tüm gelir kalemlerini panel üzerinden anlık takip edebilirsiniz.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Bayilik süreçlerinde ne tür destek alırım?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Açılış öncesi eğitim, operasyon kılavuzu, pazarlama materyalleri ve sürekli saha desteği sunuyoruz. Teknik ve operasyonel sorularınız için özel bayi temsilciniz yanınızda olur.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Personeli siz mi sağlıyorsunuz?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Kurye kadrosunu siz oluşturursunuz; biz ise işe alım süreçlerinde rehberlik, eğitim standartları ve performans takip araçlarını sağlarız.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Finansal yatırımı kim yapacak?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Bayilik modeline göre başlangıç yatırımı bayi ortağı tarafından karşılanır. MaxiJett marka, yazılım altyapısı ve operasyon know-how'unu sağlar.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Bölgeleri nasıl yönetebilirim?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Yönetim panelinden bölge sınırlarını, aktif kuryeleri ve günlük sipariş yoğunluğunu harita üzerinden izleyebilirsiniz.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Raporlama sistemi nasıl çalışır?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Günlük, haftalık ve aylık teslimat, ciro ve kurye performans raporları otomatik oluşur. Excel veya PDF olarak indirebilirsiniz.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Kişisel bilgilerim güvende mi?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Tüm veriler KVKK kapsamında şifreli sunucularda saklanır. Yetkisiz erişime karşı güvenlik protokolleri uygulanır.</div>
+                    </div>
+                </div>
+            </div>
+            <div id="faq-kurye" class="faq-panel" role="tabpanel" hidden>
+                <div class="divide-y divide-gray-200 dark:divide-white/10 border-t border-gray-200 dark:border-white/10">
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Kurye olmak için şartlar nelerdir?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">A1 veya A2 sınıfı ehliyet, kendi motosikletiniz ve akıllı telefon yeterlidir. Başvurunuz onaylandıktan sonra kısa bir oryantasyonun ardından teslimata başlayabilirsiniz.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Kazanç nasıl hesaplanır?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Her teslimat için paket başı ücret alırsınız. Mesafe, yoğunluk saati ve performansınıza göre ek primler uygulanabilir.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Çalışma saatlerimi kendim belirleyebilir miyim?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Evet. Esnek çalışma modeliyle istediğiniz saatlerde çevrimiçi olabilirsiniz.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Ekipman veya kıyafet desteği var mı?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">MaxiJett kurye çantası ve tanıtıcı ürünler belirli dönemlerde sağlanır. Kask ve motosiklet bakımı kuryenin sorumluluğundadır.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Ödemeler ne sıklıkla yapılır?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Haftalık veya iki haftada bir banka hesabınıza yatırılır. Tüm hakediş detayları uygulamada şeffaf şekilde listelenir.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Hangi bölgelerde çalışabilirim?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Öncelikli operasyon alanımız Karşıyaka ve çevre mahallelerdir.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Başvuru süreci ne kadar sürer?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Belgeleriniz tamamsa genellikle 1–3 iş günü içinde değerlendirilir.</div>
+                    </div>
+                </div>
+            </div>
+            <div id="faq-restoran" class="faq-panel" role="tabpanel" hidden>
+                <div class="divide-y divide-gray-200 dark:divide-white/10 border-t border-gray-200 dark:border-white/10">
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Restoran olarak nasıl başvurabilirim?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Web sitemizdeki işletme başvuru formunu doldurmanız veya WhatsApp hattımızdan iletişime geçmeniz yeterlidir.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Komisyon ve fiyatlandırma nasıl belirlenir?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Aylık sipariş hacminize ve bölgenize göre esnek paketler sunuyoruz. Gizli ücret yoktur.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Yazılım paneli neler sunuyor?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Canlı sipariş takibi, kurye atama, menü yönetimi ve detaylı satış raporları tek panelde toplanır.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Mevcut POS veya sipariş sistemimle entegre olur mu?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Popüler POS ve online sipariş platformlarıyla entegrasyon desteği sağlıyoruz.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Restoran ödemeleri nasıl gerçekleşiyor?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Tahsilatlar anlaşılan vade sürelerinde doğrudan işletme banka hesabına aktarılır.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Teknik destek ve müşteri hizmetleri var mı?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">İşletme ortaklarımız için 7/24 teknik destek hattı ve operasyon koordinatörü atanır.</div>
+                    </div>
+                    <div class="faq-item py-5 cursor-pointer group">
+                        <div class="flex justify-between items-start gap-4">
+                            <h4 class="text-base lg:text-lg font-semibold pr-4 group-hover:text-brand-yellow transition-colors">Sadece Karşıyaka'da mı hizmet veriyorsunuz?</h4>
+                            <span class="flex-shrink-0 w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center text-black"><i class="ph-bold ph-plus faq-toggle-icon text-lg"></i></span>
+                        </div>
+                        <div class="faq-answer text-gray-600 dark:text-gray-400 text-sm lg:text-base leading-relaxed">Ana operasyon merkezimiz Karşıyaka'dadır. Çevre ilçeler için özel anlaşmalarla hizmet genişletilebilir.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-gray-100 dark:bg-brand-dark py-12 border-t border-gray-200 dark:border-white/10">
+        <div class="max-w-7xl mx-auto px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 bg-brand-yellow rounded-lg flex items-center justify-center">
+                    <i class="ph-bold ph-paper-plane-tilt text-xl text-black"></i>
+                </div>
+                <span class="font-bold text-xl">MaxiJett <span class="font-light text-brand-yellow">Karşıyaka</span></span>
+            </div>
+            <p class="text-gray-500 dark:text-gray-400 text-sm text-center md:text-left">
+                © 2026 MaxiJett Karşıyaka. Tüm hakları saklıdır.<br>
+                <span class="text-xs mt-1 block text-gray-500">Karşıyaka · İzmir</span>
+            </p>
+            <div class="flex gap-4">
+                <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-brand-yellow hover:text-black transition-colors">
+                    <i class="ph-fill ph-instagram-logo text-xl"></i>
+                </a>
+                <a href="#" class="w-10 h-10 rounded-full glass flex items-center justify-center hover:bg-brand-yellow hover:text-black transition-colors">
+                    <i class="ph-fill ph-twitter-logo text-xl"></i>
+                </a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE MODAL (Contact Partner) -->
+    <div id="contactModal" class="fixed inset-0 z-50 hidden opacity-0 transition-opacity duration-300">
+        <!-- Backdrop -->
+        <div class="absolute inset-0 bg-black/60 backdrop-blur-sm" onclick="closeModal()"></div>
+        
+        <!-- Modal Content -->
+        <div class="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-full max-w-md p-6">
+            <div class="bg-white dark:bg-brand-gray border border-gray-200 dark:border-white/10 rounded-3xl p-8 shadow-2xl relative transform scale-95 transition-transform duration-300" id="modalBox">
+                
+                <!-- Close Button -->
+                <button onclick="closeModal()" class="absolute top-4 right-4 text-gray-500 hover:text-white bg-gray-100 dark:bg-gray-800 p-2 rounded-full transition-colors">
+                    <i class="ph-bold ph-x text-xl"></i>
+                </button>
+
+                <!-- Dynamic Content -->
+                <div class="text-center mb-8">
+                    <div class="relative w-full h-36 rounded-2xl overflow-hidden mb-5">
+                        <img id="modalPartnerPhoto" src="" alt="" class="w-full h-full object-cover">
+                        <div class="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent"></div>
+                        <div id="modalPartnerLogoWrap" class="absolute bottom-3 left-1/2 -translate-x-1/2 bg-white rounded-xl px-4 py-2 shadow-lg min-h-[52px] min-w-[150px] flex items-center justify-center overflow-hidden">
+                            <img id="modalPartnerLogoBg" src="" alt="" class="absolute inset-0 w-full h-full object-cover hidden" aria-hidden="true">
+                            <div id="modalPartnerLogoOverlay" class="absolute inset-0 bg-black/40 hidden" aria-hidden="true"></div>
+                            <img id="modalPartnerLogo" src="" alt="Partner Logo" class="relative z-10 h-10 w-auto max-w-[140px] object-contain drop-shadow-md">
+                        </div>
+                    </div>
+                    <h3 id="modalPartnerName" class="text-2xl font-bold mb-1 text-gray-900 dark:text-white">Partner Adı</h3>
+                    <p id="modalPartnerTagline" class="text-gray-500 dark:text-gray-400 text-sm">MaxiJett ile Hızlı Teslimat</p>
+                </div>
+
+                <!-- Action Buttons -->
+                <div class="space-y-4">
+                    <!-- WhatsApp Button -->
+                    <a id="modalWaBtn" href="#" target="_blank" class="w-full flex items-center justify-center gap-3 bg-[#25D366] text-white py-4 rounded-xl font-bold text-lg hover:bg-[#1fad53] transition-colors shadow-lg shadow-green-500/20">
+                        <i class="ph-fill ph-whatsapp-logo text-2xl"></i>
+                        WhatsApp'tan Yaz
+                    </a>
+                    
+                    <!-- Phone Button -->
+                    <a id="modalPhoneBtn" href="#" class="w-full flex items-center justify-center gap-3 bg-gray-100 dark:bg-brand-dark text-gray-900 dark:text-white border border-gray-200 dark:border-white/10 py-4 rounded-xl font-bold text-lg hover:border-brand-yellow hover:text-brand-yellow transition-colors">
+                        <i class="ph-fill ph-phone-call text-2xl"></i>
+                        Hemen Ara
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        // 1. Theme Toggle Logic
+        const THEME_KEY = 'maxijett-theme';
+        const htmlElement = document.documentElement;
+        const themeToggleBtn = document.getElementById('themeToggle');
+        const themeToggleMobile = document.getElementById('themeToggleMobile');
+
+        function applyTheme(dark) {
+            htmlElement.classList.toggle('dark', dark);
+            localStorage.setItem(THEME_KEY, dark ? 'dark' : 'light');
+        }
+
+        const saved = localStorage.getItem(THEME_KEY);
+        if (saved === 'light') applyTheme(false);
+        else if (saved === 'dark') applyTheme(true);
+
+        function toggleTheme() {
+            applyTheme(!htmlElement.classList.contains('dark'));
+        }
+
+        themeToggleBtn.addEventListener('click', toggleTheme);
+        if (themeToggleMobile) themeToggleMobile.addEventListener('click', toggleTheme);
+
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        const menuIconOpen = document.getElementById('menuIconOpen');
+        const menuIconClose = document.getElementById('menuIconClose');
+
+        function setMobileMenu(open) {
+            if (!mobileMenu || !mobileMenuBtn) return;
+            mobileMenu.classList.toggle('hidden', !open);
+            mobileMenuBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+            if (menuIconOpen) menuIconOpen.classList.toggle('hidden', open);
+            if (menuIconClose) menuIconClose.classList.toggle('hidden', !open);
+        }
+
+        if (mobileMenuBtn) {
+            mobileMenuBtn.addEventListener('click', () => {
+                setMobileMenu(mobileMenu.classList.contains('hidden'));
+            });
+        }
+
+        document.querySelectorAll('.mobile-nav-link').forEach((link) => {
+            link.addEventListener('click', () => setMobileMenu(false));
+        });
+
+        // 2. Partner Data
+        const partners = [
+            {
+                id: 1,
+                name: "Cajun Corner",
+                logo: "assets/partners/cajun-corner-logo.png",
+                photo: "assets/partners/cajun-corner.jpg",
+                tagline: "Cajun baharatlı çıtır tavuk ve burger",
+                phone: "+905550000001",
+                wp: "905550000001"
+            },
+            {
+                id: 2,
+                name: "Subway",
+                logo: "assets/partners/subway-logo.svg",
+                photo: "assets/partners/subway.jpg",
+                tagline: "Taze hazırlanan sandviçler",
+                phone: "+905550000002",
+                wp: "905550000002"
+            },
+            {
+                id: 3,
+                name: "Ora Lahmacun",
+                logo: "assets/partners/ora-lahmacun-logo.webp",
+                photo: "assets/partners/ora-lahmacun.jpg",
+                tagline: "İzmir'in efsane lahmacunu",
+                phone: "+905550000003",
+                wp: "905550000003"
+            }
+        ];
+
+        const marqueeTrack = document.getElementById('marqueeTrack');
+
+        function partnerLogoBox(partner) {
+            if (partner.id === 3) {
+                return `
+                    <div class="relative rounded-2xl px-4 py-2.5 shadow-lg min-h-[52px] min-w-[150px] flex items-center justify-center overflow-hidden border border-white/30">
+                        <img src="${partner.photo}" alt="" class="absolute inset-0 w-full h-full object-cover" aria-hidden="true">
+                        <div class="absolute inset-0 bg-black/40" aria-hidden="true"></div>
+                        <img src="${partner.logo}" alt="${partner.name} logosu" class="relative z-10 h-8 w-auto max-w-[130px] object-contain drop-shadow-lg">
+                    </div>
+                `;
+            }
+            return `
+                <div class="bg-white rounded-2xl px-4 py-2.5 shadow-lg min-h-[52px] flex items-center justify-center">
+                    <img src="${partner.logo}" alt="${partner.name} logosu" class="h-8 w-auto max-w-[130px] object-contain">
+                </div>
+            `;
+        }
+
+        function createPartnerCard(partner) {
+            const partnerEl = document.createElement('button');
+            partnerEl.type = 'button';
+            partnerEl.className = "group relative flex-shrink-0 w-72 sm:w-80 h-56 rounded-3xl overflow-hidden border border-gray-200 dark:border-white/10 hover:border-brand-yellow/60 hover:scale-[1.02] transition-all duration-300 shadow-lg hover:shadow-brand-yellow/20 text-left";
+            partnerEl.innerHTML = `
+                <img src="${partner.photo}" alt="${partner.name} — ${partner.tagline}" class="absolute inset-0 w-full h-full object-cover group-hover:scale-110 transition-transform duration-500">
+                <div class="absolute inset-0 bg-gradient-to-t from-black/85 via-black/45 to-black/20"></div>
+                <div class="absolute bottom-0 left-0 right-0 p-5 flex flex-col items-center gap-3">
+                    ${partnerLogoBox(partner)}
+                    <div class="text-center">
+                        <span class="font-bold text-white text-lg block">${partner.name}</span>
+                        <span class="text-gray-300 text-xs">${partner.tagline}</span>
+                    </div>
+                </div>
+            `;
+            partnerEl.onclick = () => openModal(partner);
+            return partnerEl;
+        }
+
+        [...partners, ...partners].forEach(partner => {
+            marqueeTrack.appendChild(createPartnerCard(partner));
+        });
+
+        // 4. Modal Logic
+        const modal = document.getElementById('contactModal');
+        const modalBox = document.getElementById('modalBox');
+        const modalName = document.getElementById('modalPartnerName');
+        const modalLogo = document.getElementById('modalPartnerLogo');
+        const modalLogoWrap = document.getElementById('modalPartnerLogoWrap');
+        const modalLogoBg = document.getElementById('modalPartnerLogoBg');
+        const modalLogoOverlay = document.getElementById('modalPartnerLogoOverlay');
+        const modalPhoto = document.getElementById('modalPartnerPhoto');
+        const modalTagline = document.getElementById('modalPartnerTagline');
+        const modalWaBtn = document.getElementById('modalWaBtn');
+        const modalPhoneBtn = document.getElementById('modalPhoneBtn');
+
+        function openModal(partner) {
+            modalName.innerText = partner.name;
+            modalLogo.src = partner.logo;
+            modalLogo.alt = partner.name + " logosu";
+            modalPhoto.src = partner.photo;
+            modalPhoto.alt = partner.name + " — " + partner.tagline;
+            modalTagline.innerText = partner.tagline;
+
+            const isOra = partner.id === 3;
+            modalLogoBg.classList.toggle('hidden', !isOra);
+            modalLogoOverlay.classList.toggle('hidden', !isOra);
+            modalLogoWrap.classList.toggle('bg-white', !isOra);
+            modalLogoWrap.classList.toggle('border', isOra);
+            modalLogoWrap.classList.toggle('border-white/30', isOra);
+            if (isOra) {
+                modalLogoBg.src = partner.photo;
+            }
+
+            modalWaBtn.href = `https://wa.me/${partner.wp}?text=Merhaba, sipariş vermek istiyorum.`;
+            modalPhoneBtn.href = `tel:${partner.phone}`;
+
+            // Show Modal with animation
+            modal.classList.remove('hidden');
+            // Small delay to allow display:block to apply before animating opacity
+            document.body.classList.add('modal-open');
+            setTimeout(() => {
+                modal.classList.remove('opacity-0');
+                modalBox.classList.remove('scale-95');
+                modalBox.classList.add('scale-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            // Hide Modal with animation
+            modal.classList.add('opacity-0');
+            modalBox.classList.remove('scale-100');
+            modalBox.classList.add('scale-95');
+            
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                document.body.classList.remove('modal-open');
+            }, 300); // match duration-300
+        }
+
+        // 5. FAQ Tabs & Accordion
+        const faqTabs = document.querySelectorAll('.faq-tab');
+        const faqPanels = document.querySelectorAll('.faq-panel');
+
+        faqTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.dataset.faqTab;
+                faqTabs.forEach(t => {
+                    t.classList.remove('active');
+                    t.setAttribute('aria-selected', 'false');
+                });
+                tab.classList.add('active');
+                tab.setAttribute('aria-selected', 'true');
+                faqPanels.forEach(panel => {
+                    const isActive = panel.id === `faq-${target}`;
+                    panel.classList.toggle('active', isActive);
+                    panel.hidden = !isActive;
+                    panel.querySelectorAll('.faq-item').forEach(item => item.classList.remove('active'));
+                });
+            });
+        });
+
+        document.querySelectorAll('.faq-item').forEach(item => {
+            item.addEventListener('click', () => {
+                const panel = item.closest('.faq-panel');
+                panel.querySelectorAll('.faq-item').forEach(other => {
+                    if (other !== item) other.classList.remove('active');
+                });
+                item.classList.toggle('active');
+            });
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape' && !modal.classList.contains('hidden')) closeModal();
+        });
+
+        // 6. Navbar Scroll Effect
+        window.addEventListener('scroll', () => {
+            const nav = document.getElementById('navbar');
+            if (window.scrollY > 20) {
+                nav.classList.add('shadow-lg', 'bg-white/80', 'dark:bg-brand-dark/80');
+            } else {
+                nav.classList.remove('shadow-lg', 'bg-white/80', 'dark:bg-brand-dark/80');
+            }
+        });
+    </script>
+</body>
+</html>
